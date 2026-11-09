@@ -24,6 +24,8 @@
 	import { postComponentNames } from "#lib/post-components.js";
 
 	import ComponentSelect from "./ComponentSelect.svelte";
+	import HeadingSelect from "./HeadingSelect.svelte";
+	import type { HeadingLevel } from "./HeadingSelect.svelte";
 
 	interface ToolbarItem {
 		icon: IconSvgElement;
@@ -45,6 +47,10 @@
 	let editor = $state.raw<Editor>();
 	const isDialogue = $derived(category === "dialogue");
 	const startLeft = $derived(editor?.storage.dialogue.start === "other");
+	const headingLevels: HeadingLevel[] = [2, 3, 4];
+	const headingLevel = $derived(
+		headingLevels.find((level) => editor?.isActive("heading", { level })) ?? 0,
+	);
 
 	const marks: ToolbarItem[] = [
 		{
@@ -102,9 +108,10 @@
 			element,
 			extensions: [
 				StarterKit.configure({
+					heading: { levels: headingLevels },
 					link: { openOnClick: false },
 				}),
-				TextAlign.configure({ types: ["paragraph"] }),
+				TextAlign.configure({ types: ["heading", "paragraph"] }),
 				Dialogue,
 				CustomComponent,
 			],
@@ -164,6 +171,16 @@
 		editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
 	}
 
+	function setBlock(level: HeadingLevel | 0) {
+		const chain = editor?.chain().focus();
+
+		if (level === 0) {
+			chain?.setParagraph().run();
+		} else {
+			chain?.setHeading({ level }).run();
+		}
+	}
+
 	function isActive(name: string, attrs?: Record<string, unknown>): boolean {
 		return editor?.isActive(name, attrs) ?? false;
 	}
@@ -175,6 +192,12 @@
 		role="toolbar"
 		aria-label="Formatting"
 	>
+		{#if !isDialogue}
+			<HeadingSelect value={headingLevel} onselect={setBlock} />
+
+			<span role="separator" aria-orientation="vertical"></span>
+		{/if}
+
 		{#each marks as mark (mark.label)}
 			{@render toolbarButton(mark)}
 		{/each}

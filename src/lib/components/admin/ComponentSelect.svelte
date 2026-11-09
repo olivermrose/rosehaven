@@ -57,11 +57,3 @@
 		{/each}
 	</ul>
 </div>
-
-<style>
-	[role="menu"] {
-		position: fixed;
-		inset: auto;
-		position-area: bottom span-right;
-	}
-</style>
