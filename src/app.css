@@ -396,7 +396,25 @@
 			white-space: normal;
 
 			&:not(:last-child) {
-				margin-bottom: 1.25rem;
+				margin-bottom: 1rem;
+			}
+		}
+
+		ul {
+			list-style: disc;
+		}
+
+		ol {
+			list-style: decimal;
+		}
+
+		ul,
+		ol {
+			padding-inline-start: 1.5rem;
+			padding-bottom: 1rem;
+
+			li {
+				margin-bottom: 0.5rem;
 			}
 		}
 
