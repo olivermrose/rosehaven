@@ -1,0 +1,108 @@
+@theme {
+	/*
+	 * Values generated from https://www.fluid-type-scale.com/
+	 *
+	 * Min: 16px, 375px, 1.15
+	 * Max: 18px, 1280px, 1.25
+	 */
+	--text-fluid-xs: clamp(0.76rem, -0.06cqi + 0.77rem, 0.72rem);
+	--text-fluid-sm: clamp(0.87rem, 0.05cqi + 0.86rem, 0.9rem);
+	--text-fluid-base: clamp(1rem, 0.22cqi + 0.95rem, 1.13rem);
+	--text-fluid-md: clamp(1.15rem, 0.45cqi + 1.04rem, 1.41rem);
+	--text-fluid-lg: clamp(1.32rem, 0.77cqi + 1.14rem, 1.76rem);
+	--text-fluid-xl: clamp(1.52rem, 1.2cqi + 1.24rem, 2.2rem);
+	--text-fluid-2xl: clamp(1.75rem, 1.76cqi + 1.34rem, 2.75rem);
+	--text-fluid-3xl: clamp(2.01rem, 2.51cqi + 1.42rem, 3.43rem);
+	--text-fluid-4xl: clamp(2.31rem, 3.5cqi + 1.49rem, 4.29rem);
+	--text-fluid-5xl: clamp(2.66rem, 4.78cqi + 1.54rem, 5.36rem);
+
+	--ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+	--ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	--ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+	--ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	--ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+	--ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+
+	--ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	--ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+	--ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+	--ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+
+	--ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+	--ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+	--ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+	--ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+	--ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+@theme inline {
+	/* "Default" colors */
+	--color-red: var(--color-red-500);
+	--color-orange: var(--color-orange-500);
+	--color-amber: var(--color-amber-500);
+	--color-yellow: var(--color-yellow-500);
+	--color-lime: var(--color-lime-500);
+	--color-green: var(--color-green-500);
+	--color-emerald: var(--color-emerald-500);
+	--color-teal: var(--color-teal-500);
+	--color-cyan: var(--color-cyan-500);
+	--color-sky: var(--color-sky-500);
+	--color-blue: var(--color-blue-500);
+	--color-indigo: var(--color-indigo-500);
+	--color-violet: var(--color-violet-500);
+	--color-purple: var(--color-purple-500);
+	--color-fuchsia: var(--color-fuchsia-500);
+	--color-pink: var(--color-pink-500);
+	--color-rose: var(--color-rose-500);
+	--color-slate: var(--color-slate-500);
+	--color-gray: var(--color-gray-500);
+	--color-zinc: var(--color-zinc-500);
+	--color-neutral: var(--color-neutral-500);
+	--color-stone: var(--color-stone-500);
+	--color-taupe: var(--color-taupe-500);
+	--color-mauve: var(--color-mauve-500);
+	--color-mist: var(--color-mist-500);
+	--color-olive: var(--color-olive-500);
+}
+
+@custom-variant heading (&:is(h1, h2, h3, h4, h5, h6));
+
+@utility absolute-center {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+@utility flex-center {
+	align-items: center;
+	justify-content: center;
+}
+
+@utility font-inter {
+	/*
+	 * Tries in this order:
+	 * 1. InterVariable from https://rsms.me/inter/inter.css
+	 * 2. Inter from https://fonts.google.com/specimen/Inter
+	 * 3. Inter Variable from https://fontsource.org/fonts/inter
+	 */
+	font-family: InterVariable, Inter, "Inter Variable", ui-sans-serif, sans-serif;
+	/* prettier-ignore */
+	font-feature-settings:
+		"calt", /* Contextual alternatives */
+		"cv05", /* Lowercase L with tail */
+		"cv10", /* Capital G with spur */
+		"cv11", /* Single-story a */
+		"liga", /* Standard ligatures */
+		"ss01", /* Open digits */
+		"ss07"; /* Square punctuation */
+}
+
+@utility grid-auto-fill {
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(min(var(--grid-auto-fill-min, 300px), 100%), 1fr)
+	);
+}

@@ -1,3 +1,5 @@
+packages:
+  - packages/*
 engineStrict: true
 allowBuilds:
   "@hugeicons/svelte": true
@@ -11,7 +13,7 @@ catalog:
 overrides:
   vite: "catalog:"
 minimumReleaseAgeExclude:
-  - "@rosehaven/*"
+  - "@olivermrose/*"
 peerDependencyRules:
   allowAny:
     - vite

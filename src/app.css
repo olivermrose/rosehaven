@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@rosehaven/tailwindkit";
+@import "@olivermrose/config/tailwind.css";
 
 @font-face {
 	font-family: "PP Eiko";

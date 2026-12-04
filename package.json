@@ -8,8 +8,8 @@
 	},
 	"scripts": {
 		"dev": "vp dev --host",
-		"build": "vp build",
-		"preview": "vp preview",
+		"build": "vp -C . build",
+		"preview": "vp -C . preview",
 		"sync": "svelte-kit sync",
 		"prepare": "vp config && svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -48,7 +48,7 @@
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261011.1",
-		"@rosehaven/tailwindkit": "^1.1.0",
+		"@olivermrose/config": "workspace:*",
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
 		"@sveltejs/kit": "^3.0.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",

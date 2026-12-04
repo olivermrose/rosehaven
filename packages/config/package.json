@@ -1,0 +1,74 @@
+{
+	"name": "@olivermrose/config",
+	"version": "1.0.0",
+	"description": "Opinionated shared configs for modern tooling",
+	"keywords": [
+		"config",
+		"oxfmt",
+		"oxlint",
+		"stylelint",
+		"tailwindcss"
+	],
+	"license": "MIT",
+	"author": "Oliver Rose <hello@olivermrose.com>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/olivermrose/rosehaven.git",
+		"directory": "packages/config"
+	},
+	"files": [
+		"dist",
+		"tailwind.css"
+	],
+	"type": "module",
+	"exports": {
+		"./oxfmt": "./dist/oxfmt.mjs",
+		"./oxlint": "./dist/oxlint.mjs",
+		"./stylelint": "./dist/stylelint.mjs",
+		"./tailwind.css": "./tailwind.css"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"dev": "tsdown --watch",
+		"typecheck": "tsc",
+		"prepublishOnly": "pnpm build"
+	},
+	"dependencies": {
+		"stylelint-config-html": "^1.1.0",
+		"stylelint-config-recess-order": "^7.6.1",
+		"stylelint-config-standard": "^40.0.0",
+		"stylelint-define-config": "^17.2.0"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.11",
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"tsdown": "^0.23.8",
+		"typescript": "^7.0.2"
+	},
+	"peerDependencies": {
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"stylelint": "^17.0.0",
+		"tailwindcss": "^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"eslint-plugin-perfectionist": {
+			"optional": true
+		},
+		"oxfmt": {
+			"optional": true
+		},
+		"oxlint": {
+			"optional": true
+		},
+		"stylelint": {
+			"optional": true
+		},
+		"tailwindcss": {
+			"optional": true
+		}
+	}
+}

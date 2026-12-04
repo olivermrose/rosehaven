@@ -1,0 +1,72 @@
+import type {
+	CustomGroupItemConfig,
+	OxfmtConfig,
+	SortGroupItemConfig,
+	SortImportsConfig,
+} from "oxfmt";
+
+export type { OxfmtConfig };
+
+export interface OxfmtOptions {
+	svelte?: boolean;
+}
+
+const defaults = {
+	endOfLine: "lf",
+	tabWidth: 4,
+	useTabs: true,
+	ignorePatterns: [".claude/**", "skills-lock.json"],
+	overrides: [
+		{
+			files: ["*.md", "*.yml", "*.yaml"],
+			options: {
+				tabWidth: 2,
+				useTabs: false,
+			},
+		},
+	],
+} satisfies OxfmtConfig;
+
+const sveltekitGroup: CustomGroupItemConfig = {
+	groupName: "sveltekit",
+	elementNamePattern: ["$*/**"],
+};
+
+function sortImports(svelte: boolean): SortImportsConfig {
+	const groups: SortGroupItemConfig[] = [
+		["value-builtin", "type-builtin"],
+		["value-external", "type-external"],
+		...(svelte ? ["sveltekit"] : []),
+		"icons",
+		"type-internal",
+		"value-internal",
+		["type-parent", "type-sibling", "type-index"],
+		["value-parent", "value-sibling", "value-index"],
+		"unknown",
+	];
+
+	return {
+		groups,
+		customGroups: svelte ? [sveltekitGroup] : [],
+	};
+}
+
+export function oxfmt(options: OxfmtOptions = {}, config: OxfmtConfig = {}): OxfmtConfig {
+	const { ignorePatterns = [], overrides = [], sortImports: sortImportsConfig, ...rest } = config;
+	const svelte = options.svelte ?? false;
+
+	return {
+		...defaults,
+		...(svelte && { svelte: true }),
+		...rest,
+		ignorePatterns: [...defaults.ignorePatterns, ...ignorePatterns],
+		overrides: [...defaults.overrides, ...overrides],
+		sortImports:
+			sortImportsConfig === false
+				? false
+				: {
+						...sortImports(svelte),
+						...(typeof sortImportsConfig === "object" && sortImportsConfig),
+					},
+	};
+}
