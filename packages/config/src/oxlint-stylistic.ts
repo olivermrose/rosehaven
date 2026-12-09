@@ -5,7 +5,6 @@ export const stylisticRules: NonNullable<OxlintConfig["rules"]> = {
 		"warn",
 		{
 			code: 100,
-			comments: 80,
 			tabWidth: 4,
 			ignoreUrls: true,
 			ignoreStrings: true,

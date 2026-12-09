@@ -16,6 +16,12 @@ const defaults = {
 	tabWidth: 4,
 	useTabs: true,
 	ignorePatterns: [".claude/**"],
+	jsdoc: {
+		commentLineStrategy: "multiline",
+		preferCodeFences: true,
+		separateReturnsFromParam: true,
+		separateTagGroups: true,
+	},
 	overrides: [
 		{
 			files: ["*.md", "*.yml", "*.yaml"],
