@@ -15,7 +15,7 @@ const defaults = {
 	endOfLine: "lf",
 	tabWidth: 4,
 	useTabs: true,
-	ignorePatterns: [".claude/**", "skills-lock.json"],
+	ignorePatterns: [".claude/**"],
 	overrides: [
 		{
 			files: ["*.md", "*.yml", "*.yaml"],
@@ -37,7 +37,6 @@ function sortImports(svelte: boolean): SortImportsConfig {
 		["value-builtin", "type-builtin"],
 		["value-external", "type-external"],
 		...(svelte ? ["sveltekit"] : []),
-		"icons",
 		"type-internal",
 		"value-internal",
 		["type-parent", "type-sibling", "type-index"],
