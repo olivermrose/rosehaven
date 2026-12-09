@@ -1,10 +1,12 @@
 import type { OxlintConfig } from "oxlint";
 
 import { sortClasses } from "./oxlint-sort-classes";
+import { stylisticRules } from "./oxlint-stylistic";
 
 export type { OxlintConfig };
 
 const defaults = {
+	plugins: ["typescript", "unicorn", "oxc", "import"],
 	categories: {
 		correctness: "error",
 		nursery: "allow",
@@ -22,11 +24,22 @@ const defaults = {
 	rules: {
 		curly: ["error", "all"],
 		eqeqeq: ["error", "always", { null: "ignore" }],
+		"func-style": [
+			"error",
+			"declaration",
+			{
+				allowTypeAnnotation: true,
+				overrides: {
+					namedExports: "declaration",
+				},
+			},
+		],
 		"grouped-accessor-pairs": ["error", "getBeforeSet", { enforceForTSTypes: true }],
 		"no-labels": "error",
+		"no-nested-ternary": "error",
 		"no-var": "error",
-		"prefer-const": "error",
 		"no-unused-vars": "warn",
+		"prefer-const": "error",
 		"import/no-duplicates": "error",
 		"typescript/adjacent-overload-signatures": "error",
 		"typescript/consistent-type-imports": "error",
@@ -44,8 +57,25 @@ const perfectionist = {
 	},
 } satisfies OxlintConfig;
 
+const stylistic = {
+	jsPlugins: ["@stylistic/eslint-plugin"],
+	rules: stylisticRules,
+} satisfies OxlintConfig;
+
 export interface OxlintOptions {
+	/**
+	 * Enables `eslint-plugin-perfectionist`.
+	 *
+	 * @default false
+	 */
 	perfectionist?: boolean;
+
+	/**
+	 * Enables `@stylistic/eslint-plugin`.
+	 *
+	 * @default true
+	 */
+	stylistic?: boolean;
 }
 
 export function oxlint(options: OxlintOptions = {}, config: OxlintConfig = {}): OxlintConfig {
@@ -58,12 +88,14 @@ export function oxlint(options: OxlintOptions = {}, config: OxlintConfig = {}): 
 		rules,
 		...rest
 	} = config;
+	const useStylistic = options.stylistic ?? true;
 
 	return {
 		...rest,
-		plugins,
+		plugins: [...new Set([...defaults.plugins, ...plugins])],
 		jsPlugins: [
 			...(options.perfectionist ? perfectionist.jsPlugins : []),
+			...(useStylistic ? stylistic.jsPlugins : []),
 			...(jsPlugins ?? []),
 		],
 		categories: {
@@ -78,6 +110,7 @@ export function oxlint(options: OxlintOptions = {}, config: OxlintConfig = {}): 
 		rules: {
 			...defaults.rules,
 			...(options.perfectionist && perfectionist.rules),
+			...(useStylistic && stylistic.rules),
 			...rules,
 		},
 	};
