@@ -45,16 +45,6 @@ export const stylisticRules: NonNullable<OxlintConfig["rules"]> = {
 	"@stylistic/no-extra-semi": "error",
 	"@stylistic/max-statements-per-line": ["error", { max: 1 }],
 	"@stylistic/one-var-declaration-per-line": ["error", "always"],
-	"@stylistic/operator-linebreak": [
-		"error",
-		"after",
-		{
-			overrides: {
-				"?": "before",
-				":": "before",
-			},
-		},
-	],
 	"@stylistic/multiline-ternary": ["error", "always-multiline"],
 	"@stylistic/dot-location": ["error", "property"],
 	"@stylistic/no-whitespace-before-property": "error",
