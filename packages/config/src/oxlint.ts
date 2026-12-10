@@ -40,6 +40,7 @@ const defaults = {
 		"no-var": "error",
 		"no-unused-vars": "warn",
 		"prefer-const": "error",
+		"import/consistent-type-specifier-style": ["error", "prefer-top-level"],
 		"import/no-duplicates": "error",
 		"typescript/adjacent-overload-signatures": "error",
 		"typescript/consistent-type-imports": "error",
