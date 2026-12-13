@@ -40,12 +40,18 @@ const sveltekitGroup: CustomGroupItemConfig = {
 
 function sortImports(svelte: boolean): SortImportsConfig {
 	const groups: SortGroupItemConfig[] = [
-		["value-builtin", "type-builtin"],
-		["value-external", "type-external"],
+		"type-builtin",
+		{ newlinesBetween: false },
+		"value-builtin",
+		"type-external",
+		{ newlinesBetween: false },
+		"value-external",
 		...(svelte ? ["sveltekit"] : []),
 		"type-internal",
+		{ newlinesBetween: false },
 		"value-internal",
 		["type-parent", "type-sibling", "type-index"],
+		{ newlinesBetween: false },
 		["value-parent", "value-sibling", "value-index"],
 		"unknown",
 	];
