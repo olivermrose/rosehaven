@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import type { OxlintConfig } from "oxlint";
 
 import { sortClasses } from "./oxlint-sort-classes";
@@ -58,6 +60,29 @@ const perfectionist = {
 	},
 } satisfies OxlintConfig;
 
+const eslint = {
+	jsPlugins: [
+		{
+			name: "eslint-js",
+			specifier: fileURLToPath(import.meta.resolve("oxlint-plugin-eslint")),
+		},
+	],
+	rules: {
+		"eslint-js/no-restricted-syntax": [
+			"error",
+			{
+				selector:
+					':matches(PropertyDefinition, AccessorProperty, MethodDefinition[kind!="constructor"])[accessibility="private"]',
+				message: "Use a `#` private member instead of the `private` modifier.",
+			},
+			{
+				selector: 'TSParameterProperty[accessibility="private"]',
+				message: "Declare a `#` private field instead of a `private` parameter property.",
+			},
+		],
+	},
+} satisfies OxlintConfig;
+
 const stylistic = {
 	jsPlugins: ["@stylistic/eslint-plugin"],
 	rules: stylisticRules,
@@ -95,6 +120,7 @@ export function oxlint(options: OxlintOptions = {}, config: OxlintConfig = {}): 
 		...rest,
 		plugins: [...new Set([...defaults.plugins, ...plugins])],
 		jsPlugins: [
+			...eslint.jsPlugins,
 			...(options.perfectionist ? perfectionist.jsPlugins : []),
 			...(useStylistic ? stylistic.jsPlugins : []),
 			...(jsPlugins ?? []),
@@ -110,6 +136,7 @@ export function oxlint(options: OxlintOptions = {}, config: OxlintConfig = {}): 
 		ignorePatterns: [...defaults.ignorePatterns, ...ignorePatterns],
 		rules: {
 			...defaults.rules,
+			...eslint.rules,
 			...(options.perfectionist && perfectionist.rules),
 			...(useStylistic && stylistic.rules),
 			...rules,

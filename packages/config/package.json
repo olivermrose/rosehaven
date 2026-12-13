@@ -34,6 +34,7 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
+		"oxlint-plugin-eslint": "^1.97.0",
 		"stylelint-config-html": "^1.1.0",
 		"stylelint-config-recess-order": "^7.6.1",
 		"stylelint-config-standard": "^40.0.0",
