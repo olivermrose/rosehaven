@@ -8,8 +8,8 @@ allowBuilds:
   unrs-resolver: true
   workerd: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vite-plus: latest
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.10.0
 overrides:
   vite: "catalog:"
 minimumReleaseAgeExclude:
