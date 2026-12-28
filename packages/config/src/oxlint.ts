@@ -44,6 +44,7 @@ const defaults = {
 		"prefer-const": "error",
 		"import/consistent-type-specifier-style": ["error", "prefer-top-level"],
 		"import/no-duplicates": "error",
+		"import/no-unassigned-import": "off",
 		"typescript/adjacent-overload-signatures": "error",
 		"typescript/consistent-return": "off",
 		"typescript/consistent-type-imports": "error",
