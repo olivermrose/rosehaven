@@ -101,7 +101,7 @@ export interface OxlintOptions {
 	/**
 	 * Enables `@stylistic/eslint-plugin`.
 	 *
-	 * @default true
+	 * @default false
 	 */
 	stylistic?: boolean;
 }
